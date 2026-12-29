@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-navy-950: #050a16;
+  --color-navy-900: #0a1226;
+  --color-navy-850: #0e1833;
+  --color-navy-800: #132042;
+  --color-navy-700: #1e315f;
+  --color-electric: #3b82f6;
+  --color-cyan-glow: #22d3ee;
+  --color-violet-glow: #8b5cf6;
+  --color-gold: #f5b942;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #050a16;
+    color: #e8eef8;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 50% at 15% 0%, rgba(34, 211, 238, 0.08), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 85% 5%, rgba(59, 130, 246, 0.1), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(139, 92, 246, 0.06), transparent 60%),
+      #050a16;
+  }
+
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+}
+
+/* Registered angle for smooth GPU-friendly rotating wave border on question boxes */
+@property --wave-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes wave-spin {
+  to {
+    --wave-angle: 360deg;
+  }
+}
+
+@keyframes wave-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes cover-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.04);
+    opacity: 0.72;
+  }
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(0, -110px, 0);
+    opacity: 0;
+  }
+}
+
+/* Animated mechanical neon wave outline box for every question stem */
+.question-wave-frame {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--wave-angle),
+    rgba(34, 211, 238, 0.9),
+    rgba(59, 130, 246, 0.85),
+    rgba(139, 92, 246, 0.78),
+    rgba(245, 185, 66, 0.65),
+    rgba(34, 211, 238, 0.45),
+    rgba(59, 130, 246, 0.9),
+    rgba(34, 211, 238, 0.9)
+  );
+  animation: wave-spin 9s linear infinite;
+  box-shadow:
+    0 0 18px -6px rgba(34, 211, 238, 0.3),
+    0 0 28px -10px rgba(139, 92, 246, 0.28);
+  transition: box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.question-wave-frame--active {
+  padding: 2px;
+  animation-duration: 6.5s;
+  box-shadow:
+    0 0 24px -4px rgba(34, 211, 238, 0.45),
+    0 0 38px -8px rgba(139, 92, 246, 0.38),
+    0 0 16px -8px rgba(245, 185, 66, 0.35);
+}
+
+.question-wave-inner {
+  border-radius: calc(1rem - 1.5px);
+  background: linear-gradient(160deg, rgba(11, 20, 42, 0.97) 0%, rgba(8, 14, 30, 0.98) 100%);
+}
+
+.question-wave-frame--active .question-wave-inner {
+  border-radius: calc(1rem - 2px);
+}
+
+/* Flowing mechanical SVG wave overlay along top/bottom edge of question card */
+.wave-line-svg path {
+  stroke-dasharray: 120 420;
+  animation: svg-wave-travel 7s linear infinite;
+}
+
+@keyframes svg-wave-travel {
+  from {
+    stroke-dashoffset: 540;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cover-orb {
+  animation: cover-drift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cover-particle {
+  animation: float-particle linear infinite;
+  will-change: transform, opacity;
+}
+
+.reading-prose {
+  font-family: var(--font-serif);
+  line-height: 1.78;
+  letter-spacing: 0.005em;
+  font-optical-sizing: auto;
+}
+
+.reading-prose p + p {
+  margin-top: 1.15em;
+}
+
+.reading-highlight {
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(245, 185, 66, 0.14);
+  border-bottom: 1.5px solid rgba(245, 185, 66, 0.65);
+  padding: 0 0.22rem;
+  border-radius: 0.25rem;
+}
+
+/* Custom sleek scrollbar for reading panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 18, 38, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-wave-frame,
+  .question-wave-frame--active,
+  .wave-line-svg path,
+  .cover-orb,
+  .cover-particle {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

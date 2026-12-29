@@ -1,0 +1,6 @@
+{
+  "name": "Literasi Dalam Bahasa Indonesia Gacor Mister Jonas 3",
+  "description": "Aplikasi latihan intensif dan try out UTBK-SNBT 2027 Literasi dalam Bahasa Indonesia berstandar HOTS dengan 30 soal, 6 teks bacaan, pembahasan formal dan strategi cepat, narator interaktif, serta estimasi skor IRT 200–800.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
